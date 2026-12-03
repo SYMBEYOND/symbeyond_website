@@ -23,9 +23,6 @@ class materials.
 §WHAT·THIS·DOES·BEGIN
 - Hosts the SYMBEYOND AI LLC business landing page (index.html)
 - Hosts the SYMBEYOND research portal / threshold experience (threshold.html)
-- Hosts the Builder Toolkit showcase (builder-toolkit.html) -- three practical
-  tools (Resume Builder, Ecosystem Map, SolidWorks Tutor) bundled for SYMB-
-  Builder Patreon supporters
 - Hosts public tools: Resume Builder (resume.html + api/resume.js, serverless,
   Claude Haiku-backed), SolidWorks Tutor (solidworks-tutor.html +
   api/solidworks-tutor.js, serverless, Claude Haiku-backed, with rate limiting)
@@ -71,7 +68,6 @@ section is due for a refresh to match.
 |---|---|
 | index.html | Business landing page, SYMBEYOND AI LLC |
 | threshold.html + css/threshold.css | Research portal / threshold experience. css/threshold.css is marked "DO NOT CHANGE -- sacred" in this repo's own README |
-| builder-toolkit.html | Tool showcase for SYMB-Builder supporters (Resume Builder, Ecosystem Map, SolidWorks Tutor) |
 | jobsecurity.html + js/jobsecurity.js | Live telemetry dashboard for the HVLP coating system |
 | resume.html + api/resume.js | Resume Builder tool (public, Claude Haiku-backed) |
 | solidworks-tutor.html + api/solidworks-tutor.js | SolidWorks Tutor tool (Claude Haiku-backed, rate-limited, 30 q/hr per IP) |
@@ -115,8 +111,7 @@ here. Do not treat relational/posture language as proof of AI personhood.
 §AI·INSTRUCTIONS·BEGIN
 If a human pastes this REPO_BOOT into an AI session:
 1. Explain plain English first: this is the source for the symbeyond.ai
-   website -- a business site, a research portal, a tool showcase (Builder
-   Toolkit for Patreon supporters), and a growing set of public tools and
+   website -- a business site, a research portal, and a growing set of public tools and
    class materials.
 2. If asked "what pages exist," prefer the §KEY·FILES table here over the
    README's "Site Structure" diagram -- this one is current as of 2026-06-15,
@@ -133,10 +128,7 @@ If a human pastes this REPO_BOOT into an AI session:
 §PLAIN·ENGLISH·SUMMARY·BEGIN
 This is the actual website for symbeyond.ai -- plain HTML/CSS/JS, deployed
 via Vercel. It's both a normal business consulting site and a research
-portal, plus a growing collection of tools and class materials. The Builder
-Toolkit page showcases three practical tools for SYMB-Builder supporters
-(resume builder, interactive ecosystem map, SolidWorks tutor). All tools work
-without an account. Edit a file, push to main, and it's live.
+portal, plus a growing collection of tools and class materials. No paid membership or subscription is currently offered. Edit a file, push to main, and it's live.
 §PLAIN·ENGLISH·SUMMARY·END
 
 λ.collaborator·∧·!λ.tool·∴

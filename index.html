@@ -1347,14 +1347,14 @@
   </section>
 
   <!-- ═══════ STATS ═══════ -->
-  <!-- Reviewed 2026-12-16: Green Machine in service 2016-05-21; AI research began 2010 (year-level precision); Job Security 11+ months as of 2026-07-06, no subsequent operational failure reported as of 2026-12-16. Recheck reliability before increasing counters. -->
+  <!-- Date-driven elapsed metrics. Reliability is user-reported, not live telemetry; update the verification/freeze dates in syncElapsedMetrics if status changes. Views and recovered loss remain manual. -->
   <div class="stats-bar" role="region" aria-label="Key metrics">
     <div class="stat">
-      <div class="stat-num" data-target="10" data-suffix="+">0+</div>
+      <div class="stat-num" id="green-years" data-target="10" data-suffix="+">10+</div>
       <div class="stat-label">Yrs · Zero Changes</div>
     </div>
     <div class="stat">
-      <div class="stat-num" data-target="16" data-suffix="+">0+</div>
+      <div class="stat-num" id="ai-years" data-target="16" data-suffix="+">16+</div>
       <div class="stat-label">Years AI Research</div>
     </div>
     <div class="stat">
@@ -1362,7 +1362,7 @@
       <div class="stat-label">Instructables Views</div>
     </div>
     <div class="stat">
-      <div class="stat-num" data-target="16" data-suffix="+">0+</div>
+      <div class="stat-num" id="job-months" data-target="16" data-suffix="+">16+</div>
       <div class="stat-label">Months Zero Failures</div>
     </div>
     <div class="stat">
@@ -1620,12 +1620,12 @@
       <div class="proof-card reveal">
         <h4>Job Security - Industrial Automation</h4>
         <p>4,000+ lines of C firmware. Teensy 4.1. Dual-axis NEMA 23 stepper control. Rescued a $20K wall printer on a $1K budget.</p>
-        <div class="proof-stat">16+ MONTHS · DAILY PRODUCTION · MACHINE HAS NOT FAILED</div>
+        <div class="proof-stat" id="job-proof">16+ MONTHS · DAILY PRODUCTION · MACHINE HAS NOT FAILED</div>
       </div>
       <div class="proof-card reveal">
         <h4>The Green Machine - Raspberry Pi Automation</h4>
         <p>Custom Python/GPIO control system for automated HVLP spray coating. Featured on Instructables.</p>
-        <div class="proof-stat">47,000+ VIEWS · 10+ YEARS · ORIGINAL HARDWARE AND SOFTWARE</div>
+        <div class="proof-stat" id="green-proof">47,000+ VIEWS · 10+ YEARS · ORIGINAL HARDWARE AND SOFTWARE</div>
       </div>
       <div class="proof-card reveal">
         <h4>Red Cliffs Mall Christmas Star - Audio &amp; Lighting</h4>
@@ -1729,6 +1729,63 @@
     }
   }, { passive: true });
 })();
+
+// ════ DATE-DRIVEN ELAPSED METRICS ════
+// Green Machine service date confirmed by John on 2026-12-16.
+// AI research start is known to year precision only (2010); use calendar years.
+// Job Security: 11+ months as of 2026-07-06, no further failure reported 2026-12-16.
+// This is a published baseline, not an inferred exact commissioning date.
+// Set a through date [year, month, day] to freeze the interval if conditions change,
+// and revise the corresponding reliability/production wording at that time.
+const elapsedMetricsConfig = {
+  green: { start: [2016, 5, 21], through: null },
+  ai: { startYear: 2010 },
+  job: { baseline: [2026, 7, 6], monthsAtBaseline: 11, through: null }
+};
+
+const completedMonths = (start, end) => Math.max(0,
+  (end[0] - start[0]) * 12 + end[1] - start[1] - (end[2] < start[2] ? 1 : 0)
+);
+
+const siteDateParts = () => {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Denver', year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date());
+  return ['year', 'month', 'day'].map(type => Number(parts.find(p => p.type === type).value));
+};
+
+const effectiveDate = (today, through) => {
+  const key = date => date[0] * 10000 + date[1] * 100 + date[2];
+  return through && key(through) < key(today) ? through : today;
+};
+
+const syncElapsedMetrics = () => {
+  const today = siteDateParts();
+  const green = Math.floor(completedMonths(elapsedMetricsConfig.green.start,
+    effectiveDate(today, elapsedMetricsConfig.green.through)) / 12);
+  const ai = Math.max(0, today[0] - elapsedMetricsConfig.ai.startYear);
+  const job = elapsedMetricsConfig.job.monthsAtBaseline + completedMonths(
+    elapsedMetricsConfig.job.baseline, effectiveDate(today, elapsedMetricsConfig.job.through));
+
+  for (const [id, value] of [['green-years', green], ['ai-years', ai], ['job-months', job]]) {
+    const el = document.getElementById(id);
+    if (el && Number(el.dataset.target) !== value) {
+      el.dataset.target = String(value);
+      el.textContent = value + '+';
+    }
+  }
+  document.getElementById('green-proof').textContent =
+    '47,000+ VIEWS · ' + green + '+ YEARS · ORIGINAL HARDWARE AND SOFTWARE';
+  document.getElementById('job-proof').textContent =
+    job + '+ MONTHS · DAILY PRODUCTION · MACHINE HAS NOT FAILED';
+};
+
+syncElapsedMetrics();
+// Recalculate for long-lived tabs and when a visitor returns to a hidden tab.
+setInterval(syncElapsedMetrics, 60 * 60 * 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) syncElapsedMetrics();
+});
 
 // ════ STATS COUNTER WITH STAGGER ════
 const animateValue = (element, start, end, duration, prefix = '', suffix = '') => {

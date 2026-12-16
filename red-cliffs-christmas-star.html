@@ -7,42 +7,62 @@
   <title>Red Cliffs Mall Christmas Star | SYMBEYOND AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Mono&amp;family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    :root { --offwhite: #F5F0E8; --ink: #1A1A1A; --mid: #4A4A4A; --border: #D8D0C4; --card: #FDFAF5; --red: #C0392B; --blue: #2E6DA4; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f5f0e8; color: #1a1a1a; font: 1.05rem/1.65 Outfit, system-ui, sans-serif; }
-    a { color: #1e5b8d; text-underline-offset: .24em; }
+    body { margin: 0; background: var(--offwhite); color: var(--ink); font: 1rem/1.7 Outfit, system-ui, sans-serif; }
+    a { color: var(--blue); text-underline-offset: .24em; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: .25rem; }
-    header { padding: 1.15rem clamp(1.25rem, 5vw, 4rem); border-bottom: 1px solid #d8d0c4; }
-    header a { color: #1a1a1a; font-size: .9rem; font-weight: 600; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem 1.25rem;
+      padding: .9rem clamp(1.25rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; gap: .75rem; align-items: center; color: var(--ink); text-decoration: none; }
+    .wordmark { font: .78rem 'DM Mono', monospace; letter-spacing: .14em; }
     main {
       display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
       align-items: center;
-      gap: clamp(2rem, 6vw, 6rem);
-      width: min(100% - 2.5rem, 72rem);
-      margin: clamp(2rem, 5vw, 5rem) auto;
+      gap: clamp(1.5rem, 6vw, 5rem);
+      width: min(100% - 2.5rem, 64rem);
+      margin: clamp(2rem, 5vw, 4.5rem) auto;
     }
-    h1 { margin: 0 0 .75rem; font: 700 clamp(2.8rem, 5.5vw, 5.5rem)/.98 'Cormorant Garamond', Georgia, serif; }
-    .location { margin: 0 0 1.5rem; color: #4a4a4a; font-size: .95rem; }
-    .description { max-width: 34ch; }
-    figure { margin: 0; }
-    img { display: block; width: 100%; height: auto; background: #101b32; }
-    @media (max-width: 720px) {
-      main { grid-template-columns: minmax(0, 1fr); }
+    h1 { margin: 0 0 1.2rem; font: 700 clamp(2.8rem, 5vw, 4.6rem)/1.03 'Cormorant Garamond', Georgia, serif; }
+    .location { margin: 0 0 .9rem; color: var(--red); font: .75rem 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .description { max-width: 42ch; margin: 0; color: var(--mid); }
+    figure {
+      margin: 0 auto;
+      width: min(100%, 27rem);
+      padding: clamp(.5rem, 1.5vw, .9rem);
+      background: var(--card);
+      border: 1px solid var(--border);
     }
+    .installation { display: block; width: 100%; height: auto; }
+    @media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
-  <header><a href="index.html#selected-work">Back to Selected Work</a></header>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="assets/icons/mac/SYMBEYOND.iconset/icon_128x128.png" width="34" height="34" alt="">
+      <span class="wordmark">SYMBEYOND AI</span>
+    </a>
+    <a href="index.html#selected-work">Back to Selected Work</a>
+  </header>
   <main>
     <div>
-      <h1>Red Cliffs Mall Christmas Star</h1>
       <p class="location">St. George, Utah</p>
+      <h1>Red Cliffs Mall Christmas Star</h1>
       <p class="description">The 30-foot Christmas star at Red Cliffs Mall paired synchronized lighting with a nine-song soundtrack. I composed seven of the tracks and built a standalone, cross-platform app to automate audio processing for the show.</p>
     </div>
     <figure>
-      <img src="assets/projects/red-cliffs-christmas-star.webp" width="1440" height="1920"
+      <img class="installation" src="assets/projects/red-cliffs-christmas-star.webp" width="1440" height="1920"
         alt="A blue-lit star rises above the plaza at night, with a ladder beneath it for scale."
         fetchpriority="high">
     </figure>

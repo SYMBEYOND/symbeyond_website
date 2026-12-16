@@ -1296,37 +1296,29 @@
     #selected-work { background: var(--offwhite); }
     .work-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
-      max-width: 72rem;
-      margin: 2rem auto 0;
+      margin-top: 2rem;
     }
-    .work-grid .proof-card { display: flex; flex-direction: column; }
+    .work-grid .proof-card {
+      opacity: 1;
+      transform: none;
+      border-left-color: var(--blue);
+    }
+    .work-grid .work-feature { border-left-color: var(--red); }
     .work-grid .proof-card h3 {
-      font: 700 1.45rem/1.2 'Cormorant Garamond', Georgia, serif;
+      font: 700 1.6rem/1.2 'Cormorant Garamond', Georgia, serif;
       margin-bottom: .55rem;
     }
-    .work-grid .proof-card a { margin-top: auto; align-self: flex-start; }
-    .work-grid .work-feature {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
-      gap: clamp(1rem, 4vw, 3rem);
-      align-items: center;
-    }
-    .work-photo {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: center 65%;
-      background: #101b32;
+    .work-grid .proof-card a {
+      display: inline-block;
+      color: var(--blue);
+      margin-top: .7rem;
+      text-underline-offset: .2em;
     }
     #about { grid-template-columns: 1fr; }
     #about .about-text { max-width: 42rem; }
-    @media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 580px) {
-      .work-grid, .work-grid .work-feature { grid-template-columns: minmax(0, 1fr); }
-    }
+    @media (max-width: 620px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
 
   </style>
 </head>
@@ -1357,15 +1349,15 @@
     <div class="hero-text">
       <p class="hero-eyebrow">// Colorado City, AZ · Est. 2026 · ACC #25025155</p>
       <h1 class="hero-title">
-        Technology that<br/>
-        <em>actually works.</em>
+        AI research.<br/>
+        <em>Hands-on engineering.</em>
       </h1>
       <p class="hero-sub">
-        On-site AI integration, industrial automation, and equipment rescue for Southern Utah and Northern Arizona. Real problems. Honest assessments. Solutions that last.
+        I build ways for people and AI to carry work across conversations. I also design and repair automation systems for real production environments.
       </p>
       <div class="hero-actions">
-        <a href="#contact" class="btn-primary">Schedule a Consultation</a>
-        <a href="#services" class="btn-secondary">View Services</a>
+        <a href="#selected-work" class="btn-primary">Explore My Work</a>
+        <a href="#contact" class="btn-secondary">Schedule a Consultation</a>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -1410,6 +1402,30 @@
       <div class="stat-label">Your Vision</div>
     </a>
   </div>
+
+  <section id="selected-work" aria-labelledby="selected-work-title">
+    <h2 class="section-title" id="selected-work-title">Selected Work</h2>
+    <div class="work-grid">
+      <article class="proof-card work-feature">
+        <h3>SYMB-CAP: AI continuity</h3>
+        <p>I published a guide for preserving decisions, evidence, and unfinished work so people can pick up where they left off in a new AI conversation.</p>
+        <a href="https://github.com/SYMBEYOND/SYMB-CAP-PUBLIC">Explore the public documentation preview</a>
+      </article>
+      <article class="proof-card work-feature">
+        <h3>Argenta and EON: AI connected to sensors</h3>
+        <p>Argenta is an AI system that runs on my own hardware. EON is a Raspberry Pi sensor node that supplies readings such as light and temperature. I use them to study how an AI uses current observations and earlier records.</p>
+      </article>
+      <article class="proof-card">
+        <h3>Industrial automation at FX</h3>
+        <p>I led development of Job Security, a semi-automated spray-coating machine, and designed its embedded controls and motion control. The Green Machine used a Raspberry Pi and Python to automate spray coating.</p>
+      </article>
+      <article class="proof-card">
+        <h3>Red Cliffs Mall Christmas Star</h3>
+        <p>A 30-foot synchronized light-and-music installation with original compositions and custom audio software.</p>
+        <a href="red-cliffs-christmas-star.html">View the installation</a>
+      </article>
+    </div>
+  </section>
 
   <!-- ═══════ SERVICES ═══════ -->
   <section id="services" aria-labelledby="services-title">
@@ -1638,35 +1654,6 @@
   </a>
   -->
 
-  </section>
-
-  <section id="selected-work" aria-labelledby="selected-work-title">
-    <h2 class="section-title" id="selected-work-title">Selected Work</h2>
-    <div class="work-grid">
-      <article class="proof-card reveal work-feature">
-        <img class="work-photo" src="assets/projects/red-cliffs-christmas-star.webp"
-          width="1440" height="1920" loading="lazy" alt=""
-        />
-        <div>
-          <h3>Red Cliffs Mall Christmas Star</h3>
-          <p>A 30-foot light-and-music installation with original compositions and custom audio software.</p>
-          <a href="red-cliffs-christmas-star.html">See the Red Cliffs project</a>
-        </div>
-      </article>
-      <article class="proof-card reveal">
-        <h3>Job Security</h3>
-        <p>A semi-automated spray-coating machine built for production at FX Industries, with custom embedded controls and motion control.</p>
-      </article>
-      <article class="proof-card reveal">
-        <h3>The Green Machine</h3>
-        <p>Raspberry Pi and Python control for an automated HVLP spray-coating system.</p>
-      </article>
-      <article class="proof-card reveal">
-        <h3>SYMB-CAP</h3>
-        <p>A public documentation preview for carrying work, decisions, and evidence across AI conversations.</p>
-        <a href="https://github.com/SYMBEYOND/SYMB-CAP-PUBLIC">Explore the CAP guide</a>
-      </article>
-    </div>
   </section>
 
   <!-- ═══════ ABOUT ═══════ -->

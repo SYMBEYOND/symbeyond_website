@@ -443,7 +443,8 @@
     .cd {
       width: 7px; height: 7px;
       border-radius: 50%;
-      background: var(--border);
+      border: 1px solid var(--blue);
+      background: transparent;
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
                   opacity 0.4s ease;
     }
@@ -1237,7 +1238,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--red) 0%, #9b2915 100%);
+  background: var(--blue);
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1250,7 +1251,7 @@
 
 .service-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 42px rgba(192, 57, 43, 0.25);
+  box-shadow: 0 16px 42px rgba(46, 109, 164, 0.25);
 }
 
 .service-card > * {
@@ -1265,11 +1266,18 @@
 }
 
 .service-card:hover .svc-rate {
-  color: #ffd700;
+  color: #fff;
 }
 
 .service-card:hover .svc-icon {
   filter: brightness(1.2);
+}
+
+/* Touch press uses the same fill and contrast as pointer hover. */
+@media (hover: none) {
+  .service-card:active::before { transform: scaleY(1); }
+  .service-card:active .svc-name { color: var(--offwhite); }
+  .service-card:active .svc-rate { color: #fff; }
 }
 
 .svc-icon {

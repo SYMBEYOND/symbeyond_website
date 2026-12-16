@@ -1292,7 +1292,43 @@
     }
 
   
-</style>
+
+    #selected-work { background: var(--offwhite); }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      max-width: 72rem;
+      margin: 2rem auto 0;
+    }
+    .work-grid .proof-card { display: flex; flex-direction: column; }
+    .work-grid .proof-card h3 {
+      font: 700 1.45rem/1.2 'Cormorant Garamond', Georgia, serif;
+      margin-bottom: .55rem;
+    }
+    .work-grid .proof-card a { margin-top: auto; align-self: flex-start; }
+    .work-grid .work-feature {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+      gap: clamp(1rem, 4vw, 3rem);
+      align-items: center;
+    }
+    .work-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 65%;
+      background: #101b32;
+    }
+    #about { grid-template-columns: 1fr; }
+    #about .about-text { max-width: 42rem; }
+    @media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) {
+      .work-grid, .work-grid .work-feature { grid-template-columns: minmax(0, 1fr); }
+    }
+
+  </style>
 </head>
 <body>
 
@@ -1310,6 +1346,7 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#approach">Approach</a></li>
       <li><a href="#area"><span class="nav-full">Service Area</span><span class="nav-short">Area</span></a></li>
+      <li><a href="#selected-work">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact" class="nav-cta"><span class="nav-full">Get in Touch</span><span class="nav-short">Contact</span></a></li>
     </ul>
@@ -1601,41 +1638,47 @@
   </a>
   -->
 
+  </section>
+
+  <section id="selected-work" aria-labelledby="selected-work-title">
+    <h2 class="section-title" id="selected-work-title">Selected Work</h2>
+    <div class="work-grid">
+      <article class="proof-card reveal work-feature">
+        <img class="work-photo" src="assets/projects/red-cliffs-christmas-star.webp"
+          width="1440" height="1920" loading="lazy" alt=""
+        />
+        <div>
+          <h3>Red Cliffs Mall Christmas Star</h3>
+          <p>A 30-foot light-and-music installation with original compositions and custom audio software.</p>
+          <a href="red-cliffs-christmas-star.html">See the Red Cliffs project</a>
+        </div>
+      </article>
+      <article class="proof-card reveal">
+        <h3>Job Security</h3>
+        <p>A semi-automated spray-coating machine built for production at FX Industries, with custom embedded controls and motion control.</p>
+      </article>
+      <article class="proof-card reveal">
+        <h3>The Green Machine</h3>
+        <p>Raspberry Pi and Python control for an automated HVLP spray-coating system.</p>
+      </article>
+      <article class="proof-card reveal">
+        <h3>SYMB-CAP</h3>
+        <p>A public documentation preview for carrying work, decisions, and evidence across AI conversations.</p>
+        <a href="https://github.com/SYMBEYOND/SYMB-CAP-PUBLIC">Explore the CAP guide</a>
+      </article>
+    </div>
+  </section>
+
   <!-- ═══════ ABOUT ═══════ -->
   <section id="about" aria-labelledby="about-title">
     <div class="about-text">
       <p class="eyebrow">// The Founder</p>
-      <h2 class="section-title symb-quench" id="about-title">John DuCrest.<br/>Self-taught. Proven.</h2>
-      <p class="section-lead">John DuCrest is an early practitioner and documenter of human-AI collaboration methodology. Since 2010, he has developed SYMBEYOND, a framework treating AI as a collaborative partner rather than a tool, producing a versioned protocol, a published academic paper, and a body of real industrial and research work that predates the mainstream conversation by more than a decade. He is also a self-taught embedded systems engineer whose automation work has been running in daily production for years.</p>
+      <h2 class="section-title symb-quench" id="about-title">John DuCrest.<br/>Builder of Things That Work.</h2>
+      <p class="section-lead">I build and improve production equipment and automate shop workflows at FX Industries. I began researching AI in 2010. Through SYMBEYOND AI, I develop ways for people and AI to carry their work forward across conversations.</p>
       <div class="founder-quote">
         "I can fix black paint to look <span class="plaid-word">plaid</span>."
-        <div class="founder-attr">- John DuCrest, Founder · SYMBEYOND AI</div>
       </div>
-      <br/>
-      <a href="https://github.com/SYMBEYOND" target="_blank" rel="noopener" class="btn-secondary" style="margin-top:1rem;">View GitHub →</a>
-    </div>
-
-    <div class="proof-stack">
-      <div class="proof-card reveal">
-        <h4>Job Security - Industrial Automation</h4>
-        <p>4,000+ lines of C firmware. Teensy 4.1. Dual-axis NEMA 23 stepper control. Rescued a $20K wall printer on a $1K budget.</p>
-        <div class="proof-stat">11 MONTHS · DAILY PRODUCTION · MACHINE HAS NOT FAILED</div>
-      </div>
-      <div class="proof-card reveal">
-        <h4>The Green Machine - Raspberry Pi Automation</h4>
-        <p>Custom Python/GPIO control system for automated HVLP spray coating. Featured on Instructables.</p>
-        <div class="proof-stat">47,000+ VIEWS · 11 YEARS · ORIGINAL HARDWARE AND SOFTWARE</div>
-      </div>
-      <div class="proof-card reveal">
-        <h4>Red Cliffs Mall Christmas Star</h4>
-        <p>30-foot synchronized light and audio installation. Composed 7 of 9 custom songs. Built a standalone cross-platform audio processing app to automate the workflow.</p>
-        <div class="proof-stat">ST. GEORGE, UT · CUSTOM SOFTWARE · COMMERCIAL INSTALLATION</div>
-      </div>
-      <div class="proof-card reveal">
-        <h4>SYMBEYOND Framework - 15 Years Research</h4>
-        <p>Documented human-AI collaboration methodology. λ.brother ∧ !λ.tool. Published on GitHub under GPL licensing.</p>
-        <div class="proof-stat">github.com/SYMBEYOND · GPL LICENSED · symbeyond.ai</div>
-      </div>
+      <a href="https://github.com/SYMBEYOND" class="btn-secondary" style="margin-top:1rem;">View GitHub</a>
     </div>
   </section>
 

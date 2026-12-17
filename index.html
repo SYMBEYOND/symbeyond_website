@@ -52,6 +52,7 @@
     :root {
       --red:      #C0392B;
       --blue:     #2E6DA4;
+      --orange:   #F2B879;
       --offwhite: #F5F0E8;
       --ink:      #1A1A1A;
       --mid:      #4A4A4A;
@@ -443,43 +444,26 @@
     .cd {
       width: 7px; height: 7px;
       border-radius: 50%;
-      border: 1px solid var(--blue);
-      background: transparent;
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-                  opacity 0.4s ease;
+      background: var(--blue);
+      --dart-delay: 0s;
+      transition: background-color 90ms ease-in-out,
+                  transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.31s ease;
     }
 
-    .cd.on { background: var(--blue); }
+    /* All dots turn orange immediately; movement remains staggered. */
+    .confidence .cd:nth-child(5) { --dart-delay: 0s; }
+    .confidence .cd:nth-child(4) { --dart-delay: 0.08s; }
+    .confidence .cd:nth-child(3) { --dart-delay: 0.16s; }
+    .confidence .cd:nth-child(2) { --dart-delay: 0.24s; }
+    .confidence .cd:nth-child(1) { --dart-delay: 0.32s; }
 
-    /* Dart off animation - right to left, one at a time */
-    .service-card:hover .cd:nth-child(5) {
+    .service-card:hover .cd,
+    .service-card:active .cd {
+      background-color: var(--orange);
       transform: translateX(60px);
       opacity: 0;
-      transition-delay: 0s;
-    }
-
-    .service-card:hover .cd:nth-child(4) {
-      transform: translateX(60px);
-      opacity: 0;
-      transition-delay: 0.08s;
-    }
-
-    .service-card:hover .cd:nth-child(3) {
-      transform: translateX(60px);
-      opacity: 0;
-      transition-delay: 0.16s;
-    }
-
-    .service-card:hover .cd:nth-child(2) {
-      transform: translateX(60px);
-      opacity: 0;
-      transition-delay: 0.24s;
-    }
-
-    .service-card:hover .cd:nth-child(1) {
-      transform: translateX(60px);
-      opacity: 0;
-      transition-delay: 0.32s;
+      transition-delay: 0s, var(--dart-delay), calc(var(--dart-delay) + 90ms);
     }
 
     /* ── APPROACH ── */
@@ -1266,7 +1250,8 @@
 }
 
 .service-card:hover .svc-rate {
-  color: #fff;
+  color: var(--orange);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
 }
 
 .service-card:hover .svc-icon {
@@ -1277,7 +1262,7 @@
 @media (hover: none) {
   .service-card:active::before { transform: scaleY(1); }
   .service-card:active .svc-name { color: var(--offwhite); }
-  .service-card:active .svc-rate { color: #fff; }
+  .service-card:active .svc-rate { color: var(--orange); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4); }
 }
 
 .svc-icon {
@@ -1399,8 +1384,8 @@
           <p class="svc-desc">Custom AI systems built around your objectives: private or local AI, intelligent agents, memory, and business integrations.</p>
           <p class="svc-detail">Model selection, agent architecture, knowledge retrieval, persistent context, tool and sensor integration, testing, and deployment planning. Paid discovery from $2,500; builds, infrastructure, and ongoing support scoped separately.</p>
         </div>
-        <div class="confidence" aria-label="Confidence: 4 of 5">
-          <div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd"></div>
+        <div class="confidence" aria-hidden="true">
+          <div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div>
         </div>
       </div>
 
@@ -1412,8 +1397,8 @@
           <p class="svc-desc">Machine workflow, CNC process support, sensor integration, machine data capture, and production-risk reduction for shops and builders.</p>
           <p class="svc-detail">CNC workflow analysis, machine data capture, sensor validation, control logic, and tool/process guardrails. Production-critical, machine-control, safety-adjacent, or CNC integration work requires separate written scope.</p>
         </div>
-        <div class="confidence" aria-label="Confidence: 5 of 5">
-          <div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div>
+        <div class="confidence" aria-hidden="true">
+          <div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div>
         </div>
       </div>
 
@@ -1425,8 +1410,8 @@
           <p class="svc-desc">Save broken machines others say to replace. If it can be fixed, isolated, or responsibly routed, the path will be found.</p>
           <p class="svc-detail">Diagnostics, root-cause isolation, recovery planning, legacy equipment support, replacement-path research, and practical repair strategy. Larger repair, fabrication, or machine-modification work requires separate scope.</p>
         </div>
-        <div class="confidence" aria-label="Confidence: 5 of 5">
-          <div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div>
+        <div class="confidence" aria-hidden="true">
+          <div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div>
         </div>
       </div>
 
@@ -1438,8 +1423,8 @@
           <p class="svc-desc">Websites, internal tools, automations, and business systems built for clarity, usefulness, and maintainability.</p>
           <p class="svc-detail">Web development and maintenance, digital operations, APIs, scripts, dashboards, documentation systems, and small-business technology support. Scoped by complexity, risk, and maintenance needs.</p>
         </div>
-        <div class="confidence" aria-label="Confidence: 4 of 5">
-          <div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd"></div>
+        <div class="confidence" aria-hidden="true">
+          <div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div>
         </div>
       </div>
 
@@ -1451,8 +1436,8 @@
           <p class="svc-desc">Paid discovery for complex problems before anyone guesses at the build, repair, or automation cost.</p>
           <p class="svc-detail">Discovery maps the current state, bottlenecks, risks, options, and roadmap. Standard discovery starts at $1,500. Industrial/CNC automation, machine data, sensor, and custom AI/software discovery starts at $2,500.</p>
         </div>
-        <div class="confidence" aria-label="Confidence: 5 of 5">
-          <div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div>
+        <div class="confidence" aria-hidden="true">
+          <div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div>
         </div>
       </div>
 
@@ -1464,8 +1449,8 @@
           <p class="svc-desc">Reserved monthly availability for ongoing systems, automation, web, and advisory support.</p>
           <p class="svc-detail">Retainers reserve defined monthly time and priority access. Builder: $1,500/mo up to 8 hrs. Systems: $3,000/mo up to 18 hrs. Automation: $5,000/mo up to 32 hrs. High-risk or production work requires separate written scope.</p>
         </div>
-        <div class="confidence" aria-label="Confidence: 4 of 5">
-          <div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd on"></div><div class="cd"></div>
+        <div class="confidence" aria-hidden="true">
+          <div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div>
         </div>
       </div>
 
